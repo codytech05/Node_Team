@@ -16,6 +16,7 @@ const JobListing = () => {
     const [sortBy, setSortBy] = useState('relevant')
 
     const [filteredJobs, setFilteredJobs] = useState(jobs)
+    const [localSearch, setLocalSearch] = useState({ title: '', location: '', experience: '' })
 
     const handleCategoryChange = (category) => {
         setSelectedCategories(
@@ -40,7 +41,12 @@ const JobListing = () => {
         // Basic filters
         const matchesCategory = job => selectedCategories.length === 0 || selectedCategories.includes(job.category)
         const matchesLocation = job => selectedLocations.length === 0 || selectedLocations.includes(job.location)
-        const matchesTitle = job => searchFilter.title === "" || job.title.toLowerCase().includes(searchFilter.title.toLowerCase())
+        const matchesTitle = job => {
+            if (searchFilter.title === "") return true;
+            const normalizedSearch = searchFilter.title.toLowerCase().replace(/\s+/g, '');
+            const normalizedTitle = job.title.toLowerCase().replace(/\s+/g, '');
+            return normalizedTitle.includes(normalizedSearch);
+        }
         const matchesSearchLocation = job => searchFilter.location === "" || job.location.toLowerCase().includes(searchFilter.location.toLowerCase())
         const matchesExperience = job => searchFilter.experience === "" || job.level.toLowerCase().includes(searchFilter.experience.toLowerCase())
 
